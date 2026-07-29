@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         go-version: [oldstable, stable]
-        platform: [ubuntu-20.04]
+        platform: [ubuntu-latest]
     runs-on: ${{ matrix.platform }}
     steps:
     - name: Install Dependencies
