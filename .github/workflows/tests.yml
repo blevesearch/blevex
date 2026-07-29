@@ -16,7 +16,7 @@ jobs:
     steps:
     - name: Install Dependencies
       run: |
-        sudo apt-get install libicu-dev libleveldb-dev librocksdb-dev
+        sudo apt-get install libicu-dev libleveldb-dev
     - name: Install Go
       uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
       with:
@@ -26,4 +26,6 @@ jobs:
     - name: Test
       run: |
         go version
-        CGO_LDFLAGS="-lrocksdb" go test -race ./...
+        # rocksdb excluded: the archived tecbot/gorocksdb wrapper does not
+        # compile against RocksDB >= 8 as shipped on current runners
+        go test -race $(go list ./... | grep -v /rocksdb)
